@@ -1,0 +1,241 @@
+{
+  "trips": [
+    {
+      "id": 1,
+      "title": "Global Tech Summit 2026",
+      "destination": "Londres, Reino Unido (LHR)",
+      "dates": "24 Jul - 30 Jul, 2026",
+      "status": "Confirmado",
+      "variant": "success",
+      "traveler": "Sophia Chen",
+      "budget": 21400,
+      "type": "Conferência",
+      "hotel": "The Langham London",
+      "airline": "British Airways BA227"
+    },
+    {
+      "id": 2,
+      "title": "Workshop de Arquitetura APAC",
+      "destination": "Tóquio, Japão (HND)",
+      "dates": "02 Ago - 10 Ago, 2026",
+      "status": "Pendente",
+      "variant": "warning",
+      "traveler": "Marcus Vance",
+      "budget": 34750,
+      "type": "Workshop Interno",
+      "hotel": "Grand Hyatt Tokyo",
+      "airline": "Japan Airlines JL005"
+    },
+    {
+      "id": 3,
+      "title": "Conselho Consultivo de Clientes",
+      "destination": "São Francisco, EUA (SFO)",
+      "dates": "28 Jul - 01 Ago, 2026",
+      "status": "Em Andamento",
+      "variant": "primary",
+      "traveler": "Elena Rostova",
+      "budget": 10700,
+      "type": "Reunião com Cliente",
+      "hotel": "Palace Hotel SF",
+      "airline": "United Airlines UA412"
+    },
+    {
+      "id": 4,
+      "title": "Estratégia de Expansão Europeia",
+      "destination": "Berlim, Alemanha (BER)",
+      "dates": "15 Ago - 18 Ago, 2026",
+      "status": "Confirmado",
+      "variant": "success",
+      "traveler": "David Miller",
+      "budget": 9250,
+      "type": "Alinhamento Executivo",
+      "hotel": "Soho House Berlin",
+      "airline": "Lufthansa LH401"
+    }
+  ],
+  "expenses": [
+    {
+      "id": 1,
+      "date": "25 Jul, 2026",
+      "merchant": "Restaurante The Ritz Londres",
+      "category": "Alimentação & Almoço de Negócios",
+      "amount": 1727.50,
+      "status": "Aprovado",
+      "variant": "success",
+      "tripId": 1
+    },
+    {
+      "id": 2,
+      "date": "24 Jul, 2026",
+      "merchant": "Trem Expresso Aeroporto Heathrow",
+      "category": "Transporte Terrestre",
+      "amount": 190.00,
+      "status": "Aprovado",
+      "variant": "success",
+      "tripId": 1
+    },
+    {
+      "id": 3,
+      "date": "26 Jul, 2026",
+      "merchant": "Roaming Internacional Vodafone",
+      "category": "Telecomunicações & Dados",
+      "amount": 325.00,
+      "status": "Pendente de Auditoria",
+      "variant": "warning",
+      "tripId": 1
+    },
+    {
+      "id": 4,
+      "date": "27 Jul, 2026",
+      "merchant": "Uber Business Reino Unido",
+      "category": "Transporte Terrestre",
+      "amount": 214.00,
+      "status": "Aprovado",
+      "variant": "success",
+      "tripId": 1
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "title": "Passaporte Oficial Americano",
+      "type": "Documento de Identidade",
+      "holder": "Sophia Chen",
+      "expiry": "14 Mar, 2030",
+      "status": "Válido",
+      "variant": "success",
+      "number": "•••• 8912"
+    },
+    {
+      "id": 2,
+      "title": "Visto de Negócios Reino Unido (B-1)",
+      "type": "Visto de Viagem",
+      "holder": "Sophia Chen",
+      "expiry": "31 Dez, 2026",
+      "status": "Válido",
+      "variant": "success",
+      "number": "#UK-VISA-904"
+    },
+    {
+      "id": 3,
+      "title": "Seguro de Saúde Internacional",
+      "type": "Apólice de Seguro",
+      "holder": "Sophia Chen",
+      "expiry": "Apólice Anual (2026)",
+      "status": "Ativo",
+      "variant": "primary",
+      "number": "Apólice #ALL-9901"
+    }
+  ],
+  "hotels": [
+    {
+      "id": 1,
+      "name": "The Langham London",
+      "rating": "Luxo 5 Estrelas",
+      "location": "1C Portland Pl, Regent Street, Londres",
+      "roomType": "Suíte Executiva King",
+      "checkIn": "24 Jul, 2026 (15:00)",
+      "checkOut": "30 Jul, 2026 (12:00)",
+      "nights": 6,
+      "ratePerNight": 3100,
+      "totalCost": 18600,
+      "confirmationCode": "#LGH-9042-UK",
+      "status": "Confirmado",
+      "amenities": ["Wi-Fi Grátis", "Lounge Executivo", "Café da Manhã", "Academia 24/7", "Traslado Aeroporto"]
+    },
+    {
+      "id": 2,
+      "name": "Grand Hyatt Tokyo",
+      "rating": "Executivo 5 Estrelas",
+      "location": "6-10-3 Roppongi, Minato, Tóquio",
+      "roomType": "Twin Club Deluxe",
+      "checkIn": "02 Ago, 2026 (15:00)",
+      "checkOut": "10 Ago, 2026 (11:00)",
+      "nights": 8,
+      "ratePerNight": 2400,
+      "totalCost": 19200,
+      "confirmationCode": "#HYATT-4091-JP",
+      "status": "Pendente",
+      "amenities": ["Grand Club", "Piscina Coberta", "Sala de Reunião", "Concierge"]
+    }
+  ],
+  "transportation": [
+    {
+      "id": 1,
+      "category": "Voo Aéreo",
+      "title": "British Airways BA227",
+      "route": "Nova York (JFK) → Londres (LHR)",
+      "schedule": "24 Jul, 08:30 - 24 Jul, 20:45",
+      "classType": "Classe Executiva (Assento 4A)",
+      "status": "Confirmado",
+      "variant": "success",
+      "reference": "PNR: #BA-9021A",
+      "cost": 16250
+    },
+    {
+      "id": 2,
+      "category": "Traslado Executivo",
+      "title": "Motorista Privativo Aeroporto Heathrow",
+      "route": "LHR Terminal 5 → Hotel The Langham London",
+      "schedule": "24 Jul, 21:15",
+      "classType": "Mercedes-Benz Classe S",
+      "status": "Confirmado",
+      "variant": "success",
+      "reference": "Reserva: #EXE-8812",
+      "cost": 900
+    },
+    {
+      "id": 3,
+      "category": "Aluguel de Carro",
+      "title": "Hertz Locadora de Veículos",
+      "route": "Retirada e Devolução no Aeroporto de Tóquio Haneda",
+      "schedule": "02 Ago - 10 Ago, 2026",
+      "classType": "Lexus ES 300h Híbrido",
+      "status": "Pendente",
+      "variant": "warning",
+      "reference": "Reserva: #HZ-77129",
+      "cost": 4600
+    }
+  ],
+  "itinerary": [
+    {
+      "id": 1,
+      "tripId": 1,
+      "day": 1,
+      "date": "Sexta-feira, 24 Jul",
+      "events": [
+        { "id": "ev-1", "time": "08:30", "title": "Embarque Voo BA227", "type": "flight", "location": "Aeroporto JFK - Terminal 7", "details": "Assento 4A (Classe Executiva)", "badge": "No Horário" },
+        { "id": "ev-2", "time": "20:45", "title": "Chegada em Londres Heathrow", "type": "arrival", "location": "Heathrow Terminal 5", "details": "Motorista aguardando no Portão 2", "badge": "Confirmado" },
+        { "id": "ev-3", "time": "21:45", "title": "Check-in Hotel The Langham", "type": "hotel", "location": "1C Portland Pl, Londres", "details": "Suíte Executiva - Quarto 402", "badge": "Reservado" }
+      ]
+    },
+    {
+      "id": 2,
+      "tripId": 1,
+      "day": 2,
+      "date": "Sábado, 25 Jul",
+      "events": [
+        { "id": "ev-4", "time": "09:00", "title": "Palestra: O Futuro da IA em Empresas", "type": "meeting", "location": "ExCeL London Auditório A", "details": "Apresentação com Sophia Chen às 10:30", "badge": "Confirmado" },
+        { "id": "ev-5", "time": "13:00", "title": "Almoço Executivo & Networking", "type": "dining", "location": "Restaurante The Ritz", "details": "Oferecido pelo VP de Vendas EMEA", "badge": "Reservado" }
+      ]
+    }
+  ],
+  "profile": {
+    "id": 1,
+    "name": "Sophia Chen",
+    "title": "VP de Estratégia de Produtos",
+    "email": "sophia.chen@looktall.com",
+    "phone": "+55 (11) 98912-2834",
+    "seatPreference": "Janela",
+    "mealPreference": "Vegetariana",
+    "passportNumber": "US-891230491",
+    "notificationsEmail": true,
+    "notificationsSMS": false,
+    "autoApproveUnder": 2500
+  },
+  "notifications": [
+    { "id": 1, "text": "Voo BA227 para Londres confirmado.", "time": "há 10 min", "unread": true },
+    { "id": 2, "text": "Solicitação de reembolso EXP-4012 aprovada.", "time": "há 1 hora", "unread": true },
+    { "id": 3, "text": "Visto de negócios adicionado ao Cofre.", "time": "há 3 horas", "unread": false }
+  ]
+}
