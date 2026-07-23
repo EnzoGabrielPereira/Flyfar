@@ -2,37 +2,29 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AppLayout from '../components/layout/AppLayout';
 import ExecutiveDashboard from '../pages/Dashboard/ExecutiveDashboard';
-
-/**
- * Placeholder component for pages awaiting user expansion request
- */
-function PagePlaceholder({ title }) {
-  return (
-    <div className="bg-white p-8 rounded-lg border border-border-subtle shadow-sm text-center space-y-3 my-8 max-w-xl mx-auto">
-      <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto font-bold text-lg">
-        {title.charAt(0)}
-      </div>
-      <h3 className="text-lg font-bold text-text-main">{title} Page</h3>
-      <p className="text-xs text-text-muted max-w-sm mx-auto">
-        This section is ready for implementation. Request its development whenever you wish to proceed with this page!
-      </p>
-    </div>
-  );
-}
+import MyTrips from '../pages/Trips/MyTrips';
+import Itinerary from '../pages/Itinerary/Itinerary';
+import Accommodation from '../pages/Accommodation/Accommodation';
+import Transportation from '../pages/Transportation/Transportation';
+import Expenses from '../pages/Expenses/Expenses';
+import Documents from '../pages/Documents/Documents';
+import Settings from '../pages/Settings/Settings';
+import Login from '../pages/Auth/Login';
 
 export function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/login" element={<Login />} />
         <Route path="/" element={<AppLayout />}>
           <Route index element={<ExecutiveDashboard />} />
-          <Route path="trips" element={<PagePlaceholder title="My Trips" />} />
-          <Route path="itinerary" element={<PagePlaceholder title="Itinerary" />} />
-          <Route path="accommodation" element={<PagePlaceholder title="Accommodation" />} />
-          <Route path="transportation" element={<PagePlaceholder title="Transportation" />} />
-          <Route path="expenses" element={<PagePlaceholder title="Expenses & Finance" />} />
-          <Route path="documents" element={<PagePlaceholder title="Documents" />} />
-          <Route path="settings" element={<PagePlaceholder title="Settings" />} />
+          <Route path="trips" element={<MyTrips />} />
+          <Route path="itinerary" element={<Itinerary />} />
+          <Route path="accommodation" element={<Accommodation />} />
+          <Route path="transportation" element={<Transportation />} />
+          <Route path="expenses" element={<Expenses />} />
+          <Route path="documents" element={<Documents />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

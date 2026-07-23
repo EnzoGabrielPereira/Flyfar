@@ -39,7 +39,7 @@ export function Sidebar({ isCollapsed, onToggle }) {
               <Zap size={18} className="text-white" />
             </div>
             <div>
-              <h1 className="text-sm font-bold text-white leading-none">LookTall</h1>
+              <h1 className="text-sm font-bold text-white leading-none">Flyfar</h1>
               <span className="text-[10px] font-medium text-slate-400">Viagens Corporativas</span>
             </div>
           </div>
@@ -96,7 +96,7 @@ export function Sidebar({ isCollapsed, onToggle }) {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-slate-200 truncate">Sophia Chen</p>
-              <p className="text-[10px] text-slate-500 truncate">sophia@looktall.com</p>
+              <p className="text-[10px] text-slate-500 truncate">sophia@flyfar.com</p>
             </div>
           </div>
         )}
