@@ -1,16 +1,5 @@
 import React from 'react';
 
-/**
- * Reusable Button Component
- * @param {Object} props
- * @param {string} [props.title] - Button label (optional if children provided)
- * @param {React.ReactNode} [props.children] - Child nodes
- * @param {function} [props.onClick] - Click handler
- * @param {'primary'|'secondary'|'outline'|'ghost'} [props.variant='primary'] - Visual style
- * @param {React.ReactNode} [props.icon] - Optional icon component
- * @param {boolean} [props.disabled=false] - Disabled state
- * @param {string} [props.className=''] - Custom Tailwind classes
- */
 export function Button({
   title,
   children,
@@ -19,23 +8,25 @@ export function Button({
   icon,
   disabled = false,
   className = '',
+  type = 'button',
   ...props
 }) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 px-4 py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed';
-  
+  const base = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-brand/40 px-4 py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+
   const variants = {
-    primary: 'bg-primary text-white hover:bg-primary-hover focus:ring-primary shadow-sm',
-    secondary: 'bg-surface-container text-text-main hover:bg-slate-200 focus:ring-primary',
-    outline: 'border border-border text-text-main hover:bg-surface-container focus:ring-primary',
-    ghost: 'text-text-muted hover:text-text-main hover:bg-surface-container focus:ring-primary',
+    primary: 'bg-brand text-white hover:bg-brand-hover shadow-soft hover:shadow-elevated active:scale-[0.98]',
+    secondary: 'bg-brand-50 text-brand-700 hover:bg-brand-100 active:scale-[0.98]',
+    outline: 'border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98]',
+    ghost: 'text-slate-500 hover:text-slate-700 hover:bg-slate-100 active:scale-[0.98]',
+    danger: 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 active:scale-[0.98]',
   };
 
   return (
     <button
-      type="button"
+      type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`${baseStyles} ${variants[variant] || variants.primary} ${className}`}
+      className={`${base} ${variants[variant] || variants.primary} ${className}`}
       {...props}
     >
       {icon && <span className="mr-2 inline-flex items-center">{icon}</span>}

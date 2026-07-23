@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Plane,
@@ -9,88 +9,106 @@ import {
   Receipt,
   FileText,
   Settings,
-  Shield,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  LogOut,
+  Zap,
 } from 'lucide-react';
 
-/**
- * Sidebar component with LookTall brand styling
- */
-export function Sidebar({ title = "LookTall", subtitle = "Travel Management", isCollapsed, onToggle }) {
+export function Sidebar({ isCollapsed, onToggle }) {
+  const navigate = useNavigate();
+
   const navItems = [
-    { title: 'Executive Dashboard', path: '/', icon: <LayoutDashboard size={20} /> },
-    { title: 'My Trips', path: '/trips', icon: <Plane size={20} /> },
-    { title: 'Itinerary', path: '/itinerary', icon: <Calendar size={20} /> },
-    { title: 'Accommodation', path: '/accommodation', icon: <Hotel size={20} /> },
-    { title: 'Transportation', path: '/transportation', icon: <Car size={20} /> },
-    { title: 'Expenses & Finance', path: '/expenses', icon: <Receipt size={20} /> },
-    { title: 'Documents', path: '/documents', icon: <FileText size={20} /> },
-    { title: 'Settings', path: '/settings', icon: <Settings size={20} /> },
+    { title: 'Painel', path: '/', icon: <LayoutDashboard size={20} /> },
+    { title: 'Viagens', path: '/trips', icon: <Plane size={20} /> },
+    { title: 'Itinerário', path: '/itinerary', icon: <Calendar size={20} /> },
+    { title: 'Hospedagem', path: '/accommodation', icon: <Hotel size={20} /> },
+    { title: 'Transporte', path: '/transportation', icon: <Car size={20} /> },
+    { title: 'Despesas', path: '/expenses', icon: <Receipt size={20} /> },
+    { title: 'Documentos', path: '/documents', icon: <FileText size={20} /> },
+    { title: 'Configurações', path: '/settings', icon: <Settings size={20} /> },
   ];
 
   return (
-    <aside className={`bg-white border-r border-border-subtle flex flex-col transition-all duration-300 h-screen sticky top-0 z-20 ${isCollapsed ? 'w-20' : 'w-64'}`}>
-      {/* Brand Header */}
-      <div className="p-4 border-b border-border-subtle flex items-center justify-between">
-        {!isCollapsed && (
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg shadow-sm">
-              L
+    <aside className={`bg-sidebar flex flex-col h-screen sticky top-0 z-30 transition-all duration-200 ${isCollapsed ? 'w-[72px]' : 'w-64'}`}>
+      {/* Brand */}
+      <div className="px-4 py-5 flex items-center justify-between border-b border-slate-800">
+        {!isCollapsed ? (
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center">
+              <Zap size={18} className="text-white" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-text-main leading-none">{title}</h1>
-              <span className="text-xs text-text-muted">{subtitle}</span>
+              <h1 className="text-sm font-bold text-white leading-none">LookTall</h1>
+              <span className="text-[10px] font-medium text-slate-400">Viagens Corporativas</span>
             </div>
           </div>
-        )}
-        {isCollapsed && (
-          <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg mx-auto shadow-sm">
-            L
+        ) : (
+          <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center mx-auto">
+            <Zap size={18} className="text-white" />
           </div>
         )}
 
         <button
           onClick={onToggle}
-          className="p-1.5 rounded-md hover:bg-surface-container text-text-muted transition-colors"
-          title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+          className={`p-1 rounded text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors ${isCollapsed ? 'mx-auto mt-2' : ''}`}
         >
-          {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+          {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </button>
       </div>
 
-      {/* Navigation List */}
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
+            end={item.path === '/'}
             className={({ isActive }) =>
-              `flex items-center px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+              `group flex items-center rounded-lg text-[13px] font-medium transition-all duration-150 ${
+                isCollapsed ? 'justify-center px-2 py-2.5' : 'px-3 py-2.5'
+              } ${
                 isActive
-                  ? 'bg-primary/10 text-primary font-semibold border-l-4 border-primary pl-2'
-                  : 'text-text-muted hover:bg-surface-container hover:text-text-main'
+                  ? 'bg-sidebar-active text-white shadow-soft'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-sidebar-hover'
               }`
             }
           >
-            <span className="flex-shrink-0">{item.icon}</span>
-            {!isCollapsed && <span className="ml-3 truncate">{item.title}</span>}
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  <span className="absolute left-0 w-[3px] h-5 bg-brand rounded-r-full" />
+                )}
+                <span className="flex-shrink-0 relative">{item.icon}</span>
+                {!isCollapsed && <span className="ml-3 truncate">{item.title}</span>}
+              </>
+            )}
           </NavLink>
         ))}
       </nav>
 
-      {/* Footer Profile Status */}
-      {!isCollapsed && (
-        <div className="p-4 border-t border-border-subtle bg-surface-container/50 flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
-            AD
+      {/* Footer */}
+      <div className="px-3 py-3 border-t border-slate-800">
+        {!isCollapsed && (
+          <div className="flex items-center gap-3 px-2 mb-3">
+            <div className="w-8 h-8 rounded-full bg-brand/20 text-brand flex items-center justify-center font-bold text-xs">
+              SC
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-slate-200 truncate">Sophia Chen</p>
+              <p className="text-[10px] text-slate-500 truncate">sophia@looktall.com</p>
+            </div>
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-text-main truncate">Admin User</p>
-            <p className="text-[10px] text-text-muted truncate">admin@looktall.com</p>
-          </div>
-        </div>
-      )}
+        )}
+
+        <button
+          onClick={() => navigate('/login')}
+          className={`w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-500 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-colors ${isCollapsed ? 'justify-center' : ''}`}
+        >
+          <LogOut size={16} />
+          {!isCollapsed && <span>Sair</span>}
+        </button>
+      </div>
     </aside>
   );
 }
