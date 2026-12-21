@@ -15,6 +15,7 @@ export function Button({
 
   const variants = {
     primary: 'bg-brand text-white hover:bg-brand-hover shadow-soft hover:shadow-elevated active:scale-[0.98]',
+    light: 'bg-white text-brand hover:bg-indigo-50 shadow-soft active:scale-[0.98]',
     secondary: 'bg-brand-50 text-brand-700 hover:bg-brand-100 active:scale-[0.98]',
     outline: 'border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98]',
     ghost: 'text-slate-500 hover:text-slate-700 hover:bg-slate-100 active:scale-[0.98]',

@@ -75,11 +75,11 @@ export function ExecutiveDashboard() {
 
             <div className="pt-2 flex flex-wrap gap-2">
               <Button
-                variant="primary"
+                variant="light"
                 icon={<Plus size={15} />}
                 title="Nova Viagem"
                 onClick={() => navigate('/trips')}
-                className="bg-white text-brand hover:bg-indigo-50 text-xs py-2.5 px-4 font-bold shadow-soft"
+                className="text-xs py-2.5 px-4 font-bold"
               />
               <Button
                 variant="ghost"
